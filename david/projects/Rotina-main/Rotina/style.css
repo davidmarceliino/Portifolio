@@ -1,0 +1,664 @@
+/* ===== BODY AND TYPOGRAPHY ===== */
+@import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300;400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inconsolata&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Source Code Pro', monospace;
+    background-color: #1d2021;
+    /* Slightly brighter Gruvbox dark background */
+    color: #f4e8c1;
+    /* Brighter Gruvbox light foreground */
+}
+
+h1 {
+    font-family: 'Inconsolata', monospace;
+    font-weight: 400;
+    color: #f4c107;
+    /* More vibrant Gruvbox yellow */
+}
+
+h2 {
+    font-family: 'Source Code Pro', monospace;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin: 10px 0;
+    color: #ff9500;
+    /* More vibrant Gruvbox orange */
+}
+
+/* ===== BANNER ===== */
+.banner img {
+    height: 400px;
+    width: 100%;
+    object-fit: cover;
+    filter: brightness(0.85) contrast(1.2);
+    border-bottom: 3px solid #f4c107;
+    /* Vibrant Gruvbox yellow */
+}
+
+/* ===== MAIN CONTAINER ===== */
+.recuoGeral {
+    margin: 35px;
+}
+
+/* ===== LAYOUT ===== */
+.layout {
+    display: flex;
+    gap: 20px;
+}
+
+/* ===== NAVIGATION BAR ===== */
+.nav-bar {
+    display: flex;
+    justify-content: center;
+    background-color: #3a3a3a;
+    /* Brighter Gruvbox dark gray */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    border-radius: 10px;
+    padding: 10px 0;
+    margin-bottom: 20px;
+}
+
+.nav-item {
+    background: none;
+    border: none;
+    color: #ff9500;
+    /* Vibrant Gruvbox orange */
+    font-weight: 600;
+    padding: 8px 16px;
+    margin: 0 6px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.nav-item:hover {
+    background-color: #f4c107;
+    /* Vibrant Gruvbox yellow */
+    color: #1d2021;
+    /* Gruvbox dark background */
+    box-shadow: 0 0 10px rgba(244, 193, 7, 0.6);
+    transform: scale(1.03);
+}
+
+/* ===== MAIN CONTENT ===== */
+.mainn {
+    flex: 1;
+    padding: 15px;
+    background-color: #3a3a3a;
+    /* Brighter Gruvbox dark gray */
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* ===== TOPIC BAR ===== */
+.topic-bar {
+    display: flex;
+    gap: 20px;
+    border-bottom: 2px solid #f4c107;
+    /* Vibrant Gruvbox yellow */
+    padding-bottom: 8px;
+    background-color: #1d2021;
+    /* Gruvbox dark background */
+}
+
+.topic-bar span {
+    padding: 6px 0;
+    cursor: pointer;
+    font-weight: 600;
+    color: #f4e8c1;
+    /* Brighter Gruvbox light foreground */
+    transition: all 0.2s ease;
+}
+
+.topic-bar span:hover {
+    color: #ff9500;
+    /* Vibrant Gruvbox orange */
+    text-shadow: 0 0 8px rgba(255, 149, 0, 0.5);
+}
+
+.topic-bar span.active::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: #f4c107;
+    /* Vibrant Gruvbox yellow */
+    box-shadow: 0 0 8px rgba(244, 193, 7, 0.6);
+    border-radius: 2px;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    background-color: #3a3a3a;
+    /* Brighter Gruvbox dark gray */
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+    width: 230px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.sidebar-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar-links a {
+    display: flex;
+    align-items: center;
+    color: #f4e8c1;
+    /* Brighter Gruvbox light foreground */
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.sidebar-links a:hover {
+    background-color: #1d2021;
+    /* Gruvbox dark background */
+    color: #ff9500;
+    /* Vibrant Gruvbox orange */
+    box-shadow: 0 0 8px rgba(255, 149, 0, 0.5);
+}
+
+.icon-secondary,
+.menu-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+}
+
+/* ===== CALENDAR ===== */
+.calendar {
+    background-color: #3a3a3a;
+    /* Brighter Gruvbox dark gray */
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    padding: 10px;
+    margin-top: 15px;
+    width: 240px;
+}
+
+.calendar h2 {
+    text-align: center;
+    margin-bottom: 6px;
+    color: #f4c107;
+    /* Vibrant Gruvbox yellow */
+    font-size: 13px;
+}
+
+.calendar table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.calendar th,
+.calendar td {
+    padding: 5px;
+    text-align: center;
+    border-radius: 3px;
+    font-size: 10px;
+    color: #f4e8c1;
+    /* Brighter Gruvbox light foreground */
+}
+
+.calendar th {
+    background-color: #1d2021;
+    /* Gruvbox dark background */
+}
+
+.today {
+    background-color: #f4c107;
+    /* Vibrant Gruvbox yellow */
+    color: #1d2021;
+    /* Gruvbox dark background */
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+#calendarBody td.has-event {
+    background-color: #ff9500;
+    /* Vibrant Gruvbox orange */
+    color: #1d2021;
+    /* Gruvbox dark background */
+    font-weight: bold;
+}
+
+/* ===== INPUTS AND BUTTONS ===== */
+input,
+select,
+textarea {
+    padding: 6px;
+    border-radius: 6px;
+    border: 1px solid #504945;
+    /* Gruvbox dark gray */
+    background-color: #1d2021;
+    /* Gruvbox dark background */
+    color: #f4e8c1;
+    /* Brighter Gruvbox light foreground */
+    width: 240px;
+    box-sizing: border-box;
+    font-family: 'Source Code Pro', monospace;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #ff9500;
+    /* Vibrant Gruvbox orange */
+    box-shadow: 0 0 8px rgba(255, 149, 0, 0.6);
+}
+
+button {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button.primary {
+    background-color: #3a3a3a;
+    /* Brighter Gruvbox dark gray */
+    color: #f4e8c1;
+    /* Brighter Gruvbox light foreground */
+}
+
+button.primary:hover {
+    background-color: #f4c107;
+    /* Vibrant Gruvbox yellow */
+    color: #1d2021;
+    /* Gruvbox dark background */
+    box-shadow: 0 4px 14px rgba(244, 193, 7, 0.6);
+}
+
+button.secondary {
+    background-color: #3a3a3a;
+    /* Brighter Gruvbox dark gray */
+    color: #f4e8c1;
+    /* Brighter Gruvbox light foreground */
+}
+
+button.secondary:hover {
+    background-color: #ff9500;
+    /* Vibrant Gruvbox orange */
+    color: #1d2021;
+    /* Gruvbox dark background */
+    box-shadow: 0 4px 14px rgba(255, 149, 0, 0.6);
+}
+
+/* ===== TASK FORM ===== */
+.task-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+    background-color: #1d2021;
+    /* Gruvbox dark background */
+    padding: 12px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* ===== CARDS ===== */
+.weekly-cards,
+.task-list,
+#agendaList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: flex-start;
+}
+
+.day-card,
+.task-card,
+.agenda-card {
+    background-color: #3a3a3a;
+    /* Brighter Gruvbox dark gray */
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    font-size: 12px;
+    width: 240px;
+    display: flex;
+    flex-direction: column;
+}
+
+.day-card:hover,
+.task-card:hover,
+.agenda-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 14px rgba(0, 0, 0, 0.7);
+}
+
+.day-card h3,
+.task-card h4,
+.agenda-card h4 {
+    color: #f4c107;
+    /* Vibrant Gruvbox yellow */
+    margin: 0 0 6px 0;
+    font-size: 14px;
+    border-bottom: 1px solid #ff9500;
+    /* Vibrant Gruvbox orange */
+    padding-bottom: 4px;
+}
+
+.day-card ul li,
+.task-card p,
+.agenda-card p {
+    margin-bottom: 3px;
+    font-size: 11px;
+    color: #f4e8c1;
+    /* Brighter Gruvbox light foreground */
+}
+
+.day-card ul {
+    padding-left: 15px;
+    margin: 0;
+}
+
+/* ===== GOALS SECTION ===== */
+#goalsSection {
+    background-color: #2c2c2c;
+    /* Slightly brighter Gruvbox darker gray */
+    padding: 12px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+#goalsSection h2 {
+    color: #f4c107;
+    /* Vibrant Gruvbox yellow */
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.goals-form {
+    background-color: #1d2021;
+    /* Gruvbox dark background */
+    padding: 12px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    margin-bottom: 12px;
+}
+
+.goal-card {
+    background-color: #3a3a3a;
+    /* Brighter Gruvbox dark gray */
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    width: 240px;
+    display: flex;
+    flex-direction: column;
+}
+
+.goal-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 14px rgba(0, 0, 0, 0.7);
+}
+
+.goal-card h4 {
+    color: #f4c107;
+    /* Vibrant Gruvbox yellow */
+    margin: 0 0 6px 0;
+    font-size: 14px;
+    border-bottom: 1px dashed #ff9500;
+    /* Vibrant Gruvbox orange */
+    padding-bottom: 4px;
+}
+
+.goal-card input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #f4c107;
+    /* Vibrant Gruvbox yellow */
+    margin: 4px 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.goal-card input[type="checkbox"]:checked {
+    accent-color: #ff9500;
+    /* Vibrant Gruvbox orange */
+    transform: scale(1.1);
+}
+
+.goal-card label {
+    margin-left: 6px;
+    font-size: 12px;
+    color: #f4e8c1;
+    /* Brighter Gruvbox light foreground */
+    transition: color 0.2s ease;
+}
+
+.goal-card input[type="checkbox"]:checked+label {
+    color: #ff9500;
+    /* Vibrant Gruvbox orange */
+    font-weight: 500;
+}
+
+.goal-card .edit-goal-btn,
+.goal-card .delete-goal-btn {
+    font-size: 11px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background-color: #1d2021;
+    /* Gruvbox dark background */
+    color: #f4e8c1;
+    /* Brighter Gruvbox light foreground */
+}
+
+.goal-card .edit-goal-btn:hover {
+    background-color: #ff9500;
+    /* Vibrant Gruvbox orange */
+    color: #1d2021;
+    /* Gruvbox dark background */
+}
+
+.goal-card .delete-goal-btn:hover {
+    background-color: #fb4934;
+    /* Vibrant Gruvbox red */
+    color: #1d2021;
+    /* Gruvbox dark background */
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+
+    .day-card,
+    .task-card,
+    .agenda-card,
+    .goal-card {
+        flex: 1 1 calc(50% - 12px);
+    }
+}
+
+@media (max-width: 480px) {
+
+    .day-card,
+    .task-card,
+    .agenda-card,
+    .goal-card {
+        flex: 1 1 100%;
+    }
+}
+
+/* ===== TASKS CHART ===== */
+#tasksChart {
+    background-color: #3a3a3a;
+    /* Brighter Gruvbox dark gray */
+    width: 250px;
+    height: 250px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    padding: 8px;
+    margin-top: 15px;
+}
+
+/* ===== DIGITAL AGENDA ===== */
+#agendaContainer {
+    margin-top: 15px;
+}
+
+#agendaContainer h3 {
+    color: #f4c107;
+    /* Vibrant Gruvbox yellow */
+    font-size: 18px;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+#agendaForm {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+    background-color: #1d2021;
+    /* Gruvbox dark background */
+    padding: 12px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+#agendaForm input,
+#agendaForm textarea,
+#agendaForm button {
+    width: 240px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #504945;
+    /* Gruvbox dark gray */
+    background-color: #1d2021;
+    /* Gruvbox dark background */
+    color: #f4e8c1;
+    /* Brighter Gruvbox light foreground */
+    box-sizing: border-box;
+    font-family: 'Source Code Pro', monospace;
+}
+
+#agendaForm input:focus,
+#agendaForm textarea:focus {
+    outline: none;
+    border-color: #ff9500;
+    /* Vibrant Gruvbox orange */
+    box-shadow: 0 0 8px rgba(255, 149, 0, 0.6);
+}
+
+#agendaForm button {
+    cursor: pointer;
+    background-color: #3a3a3a;
+    /* Brighter Gruvbox dark gray */
+    color: #f4e8c1;
+    /* Brighter Gruvbox light foreground */
+    border: none;
+    transition: all 0.3s ease;
+}
+
+#agendaForm button:hover {
+    background-color: #f4c107;
+    /* Vibrant Gruvbox yellow */
+    color: #1d2021;
+    /* Gruvbox dark background */
+    box-shadow: 0 4px 14px rgba(244, 193, 7, 0.6);
+}
+
+/* ===== EVENT LIST ===== */
+.agenda-card {
+    background-color: #1d2021;
+    /* Gruvbox dark background */
+    border-radius: 10px;
+    padding: 10px;
+    width: 240px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.agenda-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 14px rgba(0, 0, 0, 0.7);
+}
+
+.agenda-card h4 {
+    color: #f4c107;
+    /* Vibrant Gruvbox yellow */
+    font-size: 14px;
+    margin: 0 0 6px 0;
+    border-bottom: 1px solid #ff9500;
+    /* Vibrant Gruvbox orange */
+    padding-bottom: 4px;
+}
+
+.agenda-card p {
+    font-size: 12px;
+    color: #f4e8c1;
+    /* Brighter Gruvbox light foreground */
+    margin: 2px 0;
+}
+
+.agenda-card .edit-btn,
+.agenda-card .delete-btn {
+    font-size: 11px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background-color: #3a3a3a;
+    /* Brighter Gruvbox dark gray */
+    color: #f4e8c1;
+    /* Brighter Gruvbox light foreground */
+}
+
+.agenda-card .edit-btn:hover {
+    background-color: #ff9500;
+    /* Vibrant Gruvbox orange */
+    color: #1d2021;
+    /* Gruvbox dark background */
+}
+
+.agenda-card .delete-btn:hover {
+    background-color: #fb4934;
+    /* Vibrant Gruvbox red */
+    color: #1d2021;
+    /* Gruvbox dark background */
+}
+
+.day-card,
+.task-card,
+.agenda-card,
+.goal-card {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    min-width: 0;
+}
+
+.organization {
+    background-color: #1d2021;
+    /* Gruvbox dark background */
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin-top: 15px;
+}

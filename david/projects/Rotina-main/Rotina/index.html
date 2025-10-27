@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Planner Semanal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="data-limite.png" type="image/x-icon">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <!-- Banner -->
+    <div class="banner">
+        <img src="d3a3aedea6a825b8c8c82d0109708fa2.jpg" alt="Banner">
+    </div>
+
+    <div class="recuoGeral">
+        <h1>| Planner de Organização</h1>
+        <div class="layout">
+
+            <!-- Sidebar + Calendário + Gráfico -->
+            <div class="sidebar-container">
+                <div class="sidebar">
+                    <div class="sidebar-header">
+                        <h3>☰ Navegação</h3>
+                    </div>
+                    <div class="sidebar-links">
+                        <a href="organization"><img src="barra-de-menu.png"class="icon-secondary" alt=""  >Modelo produtivo</a>
+                        <a href="Tarefas"><img src="meta.png" class="icon-secondary" alt=""> Metas e áreas</a>
+                        <a href="#"><img src="gestao-de-dados.png" class="icon-secondary" alt=""> Gestão de tarefas</a>
+                        <a href="#"><img src="lista.png" class="icon-secondary" alt=""> Tarefas mensais</a>
+                    </div>
+                </div>
+
+                <!-- Calendário -->
+                <div class="calendar">
+                    <h2 id="monthYear"></h2>
+                    <table id="calendarTable">
+                        <thead>
+                            <tr>
+                                <th>Dom</th>
+                                <th>Seg</th>
+                                <th>Ter</th>
+                                <th>Qua</th>
+                                <th>Qui</th>
+                                <th>Sex</th>
+                                <th>Sáb</th>
+                            </tr>
+                        </thead>
+                        <tbody id="calendarBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Gráfico de tarefas -->
+                <div class="task-chart-container">
+                    <h3></h3>
+                    <canvas id="tasksChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Conteúdo Principal -->
+            <div class="mainn">
+                <!-- Menu de Filtro -->
+                <div class="nav-bar" style="padding: 5px 0; margin-bottom: 10px;">
+                    <span class="nav-item active" data-section="overview">OVERVIEW</span>
+                    <span class="nav-item" data-section="agenda">AGENDA</span>
+                    <span class="nav-item" data-section="today">HOJE</span>
+                    <span class="nav-item" data-section="goals">METAS</span>
+                    <span class="nav-item" data-section="weekly">SEMANAL</span>
+                </div>
+
+                <div id="topicContent"></div>
+
+                <!-- Cards semanais -->
+                <div class="weekly-cards" style="display: none; display: flex; flex-wrap: wrap; gap: 10px;">
+                    <h2>Semanal:</h2> <br>
+                    <div class="day-card" style="flex: 0 0 auto; width: 250px;">
+                        <h3>Segunda (Casa)</h3>
+                        <ul>
+                            <li>📚 Inglês: 1 pomodoro</li>
+                            <li>🌍 Intercâmbio: 1 pomodoro</li>
+                            <li>🏋️‍♂️ Treino Físico (App): Força/Potência + Pliometria</li>
+                            <li>🏀 Drible estacionário + footwork (em casa):
+                                <ul>
+                                    <li>10 min drible controle baixo e alto</li>
+                                    <li>10 min combinações rápidas</li>
+                                    <li>10 min hesitations + simulação de arremesso</li>
+                                </ul>
+                            </li>
+                            <li>🧘 Alongamento leve pós-treino</li>
+                        </ul>
+                    </div>
+                    <div class="day-card" style="flex: 0 0 auto; width: 250px;">
+                        <h3>Terça (Casa)</h3>
+                        <ul>
+                            <li>📚 Inglês: 1 pomodoro</li>
+                            <li>💻 Programação – Empresa: 1 pomodoro</li>
+                            <li>🏋️‍♂️ Treino Físico (App): Core e explosão</li>
+                            <li>🏀 Técnica em casa:
+                                <ul>
+                                    <li>Drible em 8 e troca de mão</li>
+                                    <li>Drible lateral com resistência elástica</li>
+                                    <li>Treino de reação (com vídeo ou parceiro)</li>
+                                    <li>Simulação de leitura de pick-and-roll em vídeo</li>
+                                </ul>
+                            </li>
+                            <li>🧘 Alongamento dinâmico final</li>
+                        </ul>
+                    </div>
+                    <div class="day-card" style="flex: 0 0 auto; width: 250px;">
+                        <h3>Quarta</h3>
+                        <ul>
+                            <li>🌍 Intercâmbio: 1 pomodoro</li>
+                            <li>💻 Programação – AI: 1 pomodoro</li>
+                            <li>🏋️‍♂️ Treino Físico (App): Força total + Core</li>
+                            <li>🏀 Técnica leve na quadra: mecânica de arremesso</li>
+                            <li>🧘 Mobilidade de quadril, tornozelo, ombros</li>
+                        </ul>
+                    </div>
+                    <div class="day-card" style="flex: 0 0 auto; width: 250px;">
+                        <h3>Quinta</h3>
+                        <ul>
+                            <li>🌍 Intercâmbio: 1 pomodoro</li>
+                            <li>💻 Programação – Empresa: 1 pomodoro</li>
+                            <li>📱 Aula de Inglês (Telegram)</li>
+                            <li>🏀 Treino com Time ou Treino Tático</li>
+                            <li>🧘 Recuperação: alongamento estático + rolo miofascial</li>
+                        </ul>
+                    </div>
+                    <div class="day-card" style="flex: 0 0 auto; width: 250px;">
+                        <h3>Sexta</h3>
+                        <ul>
+                            <li>🌍 Intercâmbio: 1 pomodoro</li>
+                            <li>💻 Programação – Empresa: 1 pomodoro</li>
+                            <li>💻 Programação – AI: 1 pomodoro</li>
+                            <li>🏋️‍♂️ Treino Físico (App): Explosão/Velocidade</li>
+                            <li>🏀 Drills rápidos na quadra: crossover + aceleração, step-back, pull-up</li>
+                        </ul>
+                    </div>
+                    <div class="day-card" style="flex: 0 0 auto; width: 250px;">
+                        <h3>Sábado</h3>
+                        <ul>
+                            <li>📚 Inglês Prático: Conversação tipo entrevista ChatGPT (1 pomodoro)</li>
+                            <li>🌍 Intercâmbio: 1 pomodoro</li>
+                            <li>💻 Programação – Empresa: 1 pomodoro</li>
+                            <li>💻 Programação – AI: 1 pomodoro</li>
+                            <li>🏀 Sessão Técnica Completa na quadra</li>
+                            <li>🧘 Recuperação pós-treino</li>
+                        </ul>
+                    </div>
+                    <div class="day-card" style="flex: 0 0 auto; width: 250px;">
+                        <h3>Domingo</h3>
+                        <ul>
+                            <li>📚 Conteúdo em inglês (livre)</li>
+                            <li>🧘 Yoga ou alongamento guiado: 30–40 min</li>
+                            <li>🚶 Caminhada leve ou pedal: 20–30 min</li>
+                            <li>🏀 Revisão mental de jogadas / leitura de vídeo</li>
+                            <li>🛠️ Core leve e estabilidade</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Adicionar Tarefas -->
+                <div id="taskSection" style="display: none;">
+                    <h2 class="section-title">🍄 Overview de tarefas</h2>
+                    <div class="task-form" style="margin-bottom:12px; display:flex; flex-direction:column; gap:5px;">
+                        <input type="text" id="taskName" placeholder="Nome" style="width:250px;">
+                        <select id="taskStatus" style="width:250px;">
+                            <option value="Pendente">Pendente</option>
+                            <option value="Em andamento">Em andamento</option>
+                            <option value="Concluída">Concluída</option>
+                        </select>
+                        <select id="taskDifficulty" style="width:250px;">
+                            <option value="Fácil">Fácil</option>
+                            <option value="Médio">Médio</option>
+                            <option value="Difícil">Difícil</option>
+                        </select>
+                        <input type="date" id="taskDate" style="width:250px;">
+                        <input type="text" id="taskDesc" placeholder="Descrição" style="width:250px;">
+                        <button id="addTaskBtn" style="width:250px;">Adicionar</button>
+                    </div>
+                    <div id="taskList" class="task-list" style="display:flex; flex-wrap:wrap; gap:10px;"></div>
+                </div>
+
+                <!-- Agenda Digital -->
+                <div id="agendaSection" style="display: none;">
+                    <h1>Agenda Digital</h1>
+                    <div id="agendaForm">
+                        <input type="text" id="agendaTitle" placeholder="Título">
+                        <textarea id="agendaDesc" placeholder="Descrição"></textarea>
+                        <input type="date" id="agendaDate">
+                        <button id="addAgendaBtn">Adicionar Evento</button>
+                    </div>
+                    <div id="agendaList" style="display:flex; flex-wrap:wrap; gap:10px;"></div>
+                </div>
+
+                <!-- Metas (Task List) -->
+                <div id="goalsSection" style="display: none;">
+                    <h2 class="section-title">🌟 Metas (Task List)</h2>
+                    <div class="goals-form" style="margin-bottom:12px; display:flex; flex-direction:column; gap:5px;">
+                        <input type="text" id="quickTopic" placeholder="Tópico Rápido" style="width:250px;">
+                        <button id="addQuickTopicBtn" style="width:250px;">Adicionar Tópico</button>
+                    </div>
+                    <div id="goalsList" class="goals-list" style="display:flex; flex-wrap:wrap; gap:10px;"></div>
+                </div>
+                <div id="Tarefas" class="organization">
+                    <h1 > ✅ TAREFAS DO DIA - modelo de produtividade:</h1>
+
+                    <h3> 1° Tarefa: </h3>
+                    <h4>- Ex: Finalizar o projeto/relatório principal ou uma tarefa complexa.</h4>
+                    <h4>- ⏱️ 2 Pomodoros</h4>
+
+                    <h3>2° Tarefa:</h3>
+                    <h4>- Ex: Brainstorming, escrita criativa, planejamento estratégico.</h4>
+                    <h4>- ⏱️ 1 Pomodoro</h4>
+
+                    <h3>3° Tarefa:</h3>
+                    <h4>- Ex: Revisar ou avançar um módulo de estudo/trabalho importante.</h4>
+                    <h4>- ⏱️ 2 Pomodoros</h4>
+
+                    <h3>4° Tarefa:</h3>
+                    <h4>- Ex: Responder e-mails importantes, marcar reuniões, fazer follow-up.</h4>
+                    <h4>- ⏱️ 1 Pomodoro</h4>
+
+                    <h3>5° Tarefa:</h3>
+                    <h4>- Ex: Organizar arquivos, limpar a mesa, revisar o calendário.</h4>
+                    <h4>- ⏱️ 1 Pomodoro</h4>
+                    
+                    <h3>6° Tarefa:</h3>
+                    <h4>- Ex: Leitura, curso online, aprender algo novo.</h4>
+                    <h4>- ⏱️ 1 Pomodoro</h4>                  
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>

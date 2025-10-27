@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organize com I.A - Transforme seu dia com foco, metas e produtividade inteligente</title>
+    <meta name="description"
+        content="Organize sua vida com Inteligência Artificial — metas, calendário, anotações e produtividade em um só lugar.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Chart.js para gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --primary-gold: #FFD700;
+            --primary-purple: #7B2CBF;
+            --dark-bg: #0A0A0A;
+            --dark-card: #1A1A1A;
+            --text-white: #FFFFFF;
+            --text-gray: #B3B3B3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-white);
+            overflow-x: hidden;
+        }
+
+        .font-poppins {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Animações */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .animate-glow {
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .animate-slide-in {
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        /* Gradientes */
+        .gradient-gold {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+        }
+
+        .gradient-purple {
+            background: linear-gradient(135deg, #7B2CBF, #9B4DCA);
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #0A0A0A 0%, #1A1A2E 50%, #16213E 100%);
+        }
+
+        /* Glass morphism */
+        .glass {
+            background: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, var(--primary-gold), var(--primary-purple));
+            border-radius: 4px;
+        }
+
+        /* Calendário */
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .calendar-day:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: scale(1.05);
+        }
+
+        .calendar-day.has-task {
+            background: rgba(123, 44, 191, 0.3);
+            border: 1px solid var(--primary-purple);
+        }
+
+        .calendar-day.selected {
+            background: var(--primary-gold);
+            color: var(--dark-bg);
+            font-weight: bold;
+        }
+
+        /* Cards de metas */
+        .goal-card {
+            transition: all 0.3s ease;
+        }
+
+        .goal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(123, 44, 191, 0.3);
+        }
+
+        /* Progress bars */
+        .progress-bar {
+            transition: width 0.8s ease-out;
+        }
+
+        /* Botões */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-gold), #FFA500);
+            color: var(--dark-bg);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-gold);
+            border: 2px solid var(--primary-gold);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-gold);
+            color: var(--dark-bg);
+        }
+
+        /* Navegação ativa */
+        .nav-active {
+            color: var(--primary-gold);
+            border-bottom: 2px solid var(--primary-gold);
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        /* Loading animation */
+        .loader {
+            border: 3px solid rgba(255, 215, 0, 0.3);
+            border-radius: 50%;
+            border-top: 3px solid var(--primary-gold);
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <base target="_blank">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="fixed w-full top-0 z-50 glass">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 gradient-gold rounded-lg flex items-center justify-center">
+                        <i class="fas fa-brain text-white text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-bold font-poppins gradient-text">Organize com I.A</span>
+                </div>
+
+                <div class="hidden md:flex space-x-8">
+                    <a href="#dashboard" class="nav-link hover:text-yellow-400 transition">Dashboard</a>
+                    <a href="#calendario" class="nav-link hover:text-yellow-400 transition">Calendário</a>
+                    <a href="#metas" class="nav-link hover:text-yellow-400 transition">Metas</a>
+                    <a href="#anotacoes" class="nav-link hover:text-yellow-400 transition">Anotações</a>
+                    <a href="#estatisticas" class="nav-link hover:text-yellow-400 transition">Estatísticas</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <button class="btn-secondary text-sm">
+                        <i class="fas fa-user mr-2"></i>
+                        Entrar
+                    </button>
+                    <button class="md:hidden text-white" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 h-full w-64 gradient-bg p-6 md:hidden">
+            <button onclick="toggleMobileMenu()" class="absolute top-6 right-6 text-white">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+            <div class="mt-16 space-y-6">
+                <a href="#dashboard" class="block text-white hover:text-yellow-400 transition py-2"
+                    onclick="toggleMobileMenu()">Dashboard</a>
+                <a href="#calendario" class="block text-white hover:text-yellow-400 transition py-2"
+                    onclick="toggleMobileMenu()">Calendário</a>
+                <a href="#metas" class="block text-white hover:text-yellow-400 transition py-2"
+                    onclick="toggleMobileMenu()">Metas</a>
+                <a href="#anotacoes" class="block text-white hover:text-yellow-400 transition py-2"
+                    onclick="toggleMobileMenu()">Anotações</a>
+                <a href="#estatisticas" class="block text-white hover:text-yellow-400 transition py-2"
+                    onclick="toggleMobileMenu()">Estatísticas</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center gradient-bg relative overflow-hidden">
+        <div class="absolute inset-0">
+            <div
+                class="absolute top-20 left-20 w-72 h-72 bg-yellow-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float">
+            </div>
+            <div class="absolute top-40 right-20 w-72 h-72 bg-purple-600 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float"
+                style="animation-delay: 2s;"></div>
+            <div class="absolute bottom-20 left-1/2 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float"
+                style="animation-delay: 4s;"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto text-center animate-slide-in">
+                <h1 class="text-4xl md:text-6xl font-bold font-poppins mb-6">
+                    Transforme seu dia com
+                    <span class="gradient-text">foco, metas e produtividade</span>
+                    inteligente
+                </h1>
+
+                <p class="text-xl md:text-2xl mb-8 text-gray-300">
+                    Organize sua vida com Inteligência Artificial — metas, calendário, anotações
+                    e produtividade em um só lugar.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="btn-primary text-lg" onclick="scrollToSection('dashboard')">
+                        <i class="fas fa-rocket mr-2"></i>
+                        Começar Agora
+                    </button>
+                    <button class="btn-secondary text-lg" onclick="scrollToSection('estatisticas')">
+                        <i class="fas fa-chart-line mr-2"></i>
+                        Ver Demonstração
+                    </button>
+                </div>
+
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
+                    <div class="glass p-6 rounded-lg">
+                        <i class="fas fa-calendar-check text-3xl text-yellow-400 mb-3"></i>
+                        <h3 class="font-semibold mb-2">Calendário Inteligente</h3>
+                        <p class="text-sm text-gray-400">Organize suas tarefas com IA</p>
+                    </div>
+                    <div class="glass p-6 rounded-lg">
+                        <i class="fas fa-target text-3xl text-purple-400 mb-3"></i>
+                        <h3 class="font-semibold mb-2">Metas Pessoais</h3>
+                        <p class="text-sm text-gray-400">Acompanhe seu progresso</p>
+                    </div>
+                    <div class="glass p-6 rounded-lg">
+                        <i class="fas fa-brain text-3xl text-blue-400 mb-3"></i>
+                        <h3 class="font-semibold mb-2">IA Assistiva</h3>
+                        <p class="text-sm text-gray-400">Inteligência que aprende com você</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold font-poppins mb-4">
+                    Dashboard <span class="gradient-text">Inteligente</span>
+                </h2>
+                <p class="text-xl text-gray-400">Tudo que você precisa em um só lugar</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="glass p-6 rounded-lg text-center">
+                    <div class="text-3xl font-bold text-yellow-400 mb-2">12</div>
+                    <div class="text-gray-400">Tarefas de Hoje</div>
+                    <div class="mt-4 h-2 bg-gray-700 rounded-full">
+                        <div class="h-2 bg-yellow-400 rounded-full" style="width: 75%"></div>
+                    </div>
+                </div>
+
+                <div class="glass p-6 rounded-lg text-center">
+                    <div class="text-3xl font-bold text-purple-400 mb-2">8/10</div>
+                    <div class="text-gray-400">Metas da Semana</div>
+                    <div class="mt-4 h-2 bg-gray-700 rounded-full">
+                        <div class="h-2 bg-purple-400 rounded-full" style="width: 80%"></div>
+                    </div>
+                </div>
+
+                <div class="glass p-6 rounded-lg text-center">
+                    <div class="text-3xl font-bold text-blue-400 mb-2">85%</div>
+                    <div class="text-gray-400">Produtividade</div>
+                    <div class="mt-4 h-2 bg-gray-700 rounded-full">
+                        <div class="h-2 bg-blue-400 rounded-full" style="width: 85%"></div>
+                    </div>
+                </div>
+
+                <div class="glass p-6 rounded-lg text-center">
+                    <div class="text-3xl font-bold text-green-400 mb-2">5</div>
+                    <div class="text-gray-400">Dias Consecutivos</div>
+                    <div class="mt-4 text-yellow-400">
+                        <i class="fas fa-fire text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="glass p-6 rounded-lg">
+                <h3 class="text-xl font-semibold mb-4">Ações Rápidas</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <button class="glass p-4 rounded-lg hover:bg-yellow-400 hover:bg-opacity-20 transition text-center"
+                        onclick="openModal('addTask')">
+                        <i class="fas fa-plus-circle text-2xl text-yellow-400 mb-2"></i>
+                        <div class="text-sm">Nova Tarefa</div>
+                    </button>
+                    <button class="glass p-4 rounded-lg hover:bg-purple-400 hover:bg-opacity-20 transition text-center"
+                        onclick="openModal('addGoal')">
+                        <i class="fas fa-target text-2xl text-purple-400 mb-2"></i>
+                        <div class="text-sm">Nova Meta</div>
+                    </button>
+                    <button class="glass p-4 rounded-lg hover:bg-blue-400 hover:bg-opacity-20 transition text-center"
+                        onclick="openModal('addNote')">
+                        <i class="fas fa-sticky-note text-2xl text-blue-400 mb-2"></i>
+                        <div class="text-sm">Anotação</div>
+                    </button>
+                    <button class="glass p-4 rounded-lg hover:bg-green-400 hover:bg-opacity-20 transition text-center"
+                        onclick="generateAIReport()">
+                        <i class="fas fa-magic text-2xl text-green-400 mb-2"></i>
+                        <div class="text-sm">Relatório IA</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calendário -->
+    <section id="calendario" class="py-20 gradient-bg">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold font-poppins mb-4">
+                    Calendário <span class="gradient-text">Inteligente</span>
+                </h2>
+                <p class="text-xl text-gray-400">Visualize e organize suas tarefas com facilidade</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="glass p-6 rounded-lg mb-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <button class="text-white hover:text-yellow-400 transition">
+                            <i class="fas fa-chevron-left text-xl"></i>
+                        </button>
+                        <h3 class="text-xl font-semibold">Novembro 2024</h3>
+                        <button class="text-white hover:text-yellow-400 transition">
+                            <i class="fas fa-chevron-right text-xl"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-7 gap-2 mb-4">
+                        <div class="text-center text-gray-400 font-semibold py-2">Dom</div>
+                        <div class="text-center text-gray-400 font-semibold py-2">Seg</div>
+                        <div class="text-center text-gray-400 font-semibold py-2">Ter</div>
+                        <div class="text-center text-gray-400 font-semibold py-2">Qua</div>
+                        <div class="text-center text-gray-400 font-semibold py-2">Qui</div>
+                        <div class="text-center text-gray-400 font-semibold py-2">Sex</div>
+                        <div class="text-center text-gray-400 font-semibold py-2">Sáb</div>
+                    </div>
+
+                    <div class="grid grid-cols-7 gap-2" id="calendar-grid">
+                        <!-- Dias do calendário serão gerados via JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Tarefas do dia selecionado -->
+                <div class="glass p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold mb-4">Tarefas de Hoje</h3>
+                    <div id="daily-tasks" class="space-y-3">
+                        <div class="flex items-center p-3 bg-gray-800 rounded-lg">
+                            <input type="checkbox" class="mr-3 w-5 h-5 text-yellow-400">
+                            <div class="flex-1">
+                                <div class="font-semibold">Reunião com equipe</div>
+                                <div class="text-sm text-gray-400">10:00 - 11:00</div>
+                            </div>
+                            <span class="px-2 py-1 bg-purple-600 text-xs rounded">Trabalho</span>
+                        </div>
+                        <div class="flex items-center p-3 bg-gray-800 rounded-lg">
+                            <input type="checkbox" class="mr-3 w-5 h-5 text-yellow-400" checked>
+                            <div class="flex-1">
+                                <div class="font-semibold line-through text-gray-500">Treinar musculação</div>
+                                <div class="text-sm text-gray-400">Concluído</div>
+                            </div>
+                            <span class="px-2 py-1 bg-green-600 text-xs rounded">Saúde</span>
+                        </div>
+                    </div>
+
+                    <button class="mt-4 btn-primary w-full" onclick="openModal('addTask')">
+                        <i class="fas fa-plus mr-2"></i>
+                        Adicionar Tarefa
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metas -->
+    <section id="metas" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold font-poppins mb-4">
+                    Suas <span class="gradient-text">Metas</span> e Objetivos
+                </h2>
+                <p class="text-xl text-gray-400">Acompanhe seu progresso e alcance seus objetivos</p>
+            </div>
+
+            <div class="max-w-6xl mx-auto">
+                <!-- Filtros de categoria -->
+                <div class="flex flex-wrap gap-3 mb-8 justify-center">
+                    <button class="px-4 py-2 bg-yellow-400 text-black rounded-full text-sm font-semibold">Todas</button>
+                    <button
+                        class="px-4 py-2 glass rounded-full text-sm hover:bg-purple-400 hover:bg-opacity-20 transition">Pessoal</button>
+                    <button
+                        class="px-4 py-2 glass rounded-full text-sm hover:bg-purple-400 hover:bg-opacity-20 transition">Profissional</button>
+                    <button
+                        class="px-4 py-2 glass rounded-full text-sm hover:bg-purple-400 hover:bg-opacity-20 transition">Saúde</button>
+                    <button
+                        class="px-4 py-2 glass rounded-full text-sm hover:bg-purple-400 hover:bg-opacity-20 transition">Estudos</button>
+                </div>
+
+                <!-- Metas em Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Meta 1 -->
+                    <div class="goal-card glass p-6 rounded-lg">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-lg font-semibold">Aprender JavaScript</h3>
+                            <span class="px-2 py-1 bg-blue-600 text-xs rounded">Estudos</span>
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Progresso</span>
+                                <span class="text-yellow-400">75%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="progress-bar bg-gradient-to-r from-yellow-400 to-purple-500 h-2 rounded-full"
+                                    style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between text-sm text-gray-400 mb-4">
+                            <span><i class="fas fa-calendar mr-1"></i> Até 31/12/2024</span>
+                            <span><i class="fas fa-tasks mr-1"></i> 15/20 aulas</span>
+                        </div>
+                        <button class="btn-secondary w-full text-sm">
+                            <i class="fas fa-edit mr-2"></i>
+                            Atualizar Progresso
+                        </button>
+                    </div>
+
+                    <!-- Meta 2 -->
+                    <div class="goal-card glass p-6 rounded-lg">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-lg font-semibold">Perder 5kg</h3>
+                            <span class="px-2 py-1 bg-green-600 text-xs rounded">Saúde</span>
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Progresso</span>
+                                <span class="text-yellow-400">60%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="progress-bar bg-gradient-to-r from-yellow-400 to-green-500 h-2 rounded-full"
+                                    style="width: 60%"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between text-sm text-gray-400 mb-4">
+                            <span><i class="fas fa-calendar mr-1"></i> Até 15/02/2025</span>
+                            <span><i class="fas fa-weight mr-1"></i> 3/5kg</span>
+                        </div>
+                        <button class="btn-secondary w-full text-sm">
+                            <i class="fas fa-edit mr-2"></i>
+                            Atualizar Progresso
+                        </button>
+                    </div>
+
+                    <!-- Meta 3 -->
+                    <div class="goal-card glass p-6 rounded-lg">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-lg font-semibold">Ler 24 Livros</h3>
+                            <span class="px-2 py-1 bg-purple-600 text-xs rounded">Pessoal</span>
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Progresso</span>
+                                <span class="text-yellow-400">33%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="progress-bar bg-gradient-to-r from-yellow-400 to-purple-500 h-2 rounded-full"
+                                    style="width: 33%"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between text-sm text-gray-400 mb-4">
+                            <span><i class="fas fa-calendar mr-1"></i> Até 31/12/2024</span>
+                            <span><i class="fas fa-book mr-1"></i> 8/24 livros</span>
+                        </div>
+                        <button class="btn-secondary w-full text-sm">
+                            <i class="fas fa-edit mr-2"></i>
+                            Atualizar Progresso
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Botão Nova Meta -->
+                <div class="text-center mt-8">
+                    <button class="btn-primary" onclick="openModal('addGoal')">
+                        <i class="fas fa-plus mr-2"></i>
+                        Criar Nova Meta
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Anotações -->
+    <section id="anotacoes" class="py-20 gradient-bg">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold font-poppins mb-4">
+                    Anotações e <span class="gradient-text">Checklists</span>
+                </h2>
+                <p class="text-xl text-gray-400">Capture suas ideias e organize suas tarefas</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Anotações Rápidas -->
+                    <div class="glass p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4 flex items-center">
+                            <i class="fas fa-sticky-note text-yellow-400 mr-3"></i>
+                            Anotações Rápidas
+                        </h3>
+
+                        <div class="space-y-3 mb-4" id="notes-list">
+                            <div class="glass p-3 rounded">
+                                <div class="text-sm mb-2">Ideias para o projeto novo</div>
+                                <div class="text-xs text-gray-400">2 horas atrás</div>
+                            </div>
+                            <div class="glass p-3 rounded">
+                                <div class="text-sm mb-2">Lembrar de comprar leite</div>
+                                <div class="text-xs text-gray-400">5 horas atrás</div>
+                            </div>
+                        </div>
+
+                        <textarea
+                            class="w-full p-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-yellow-400"
+                            rows="3" placeholder="Escreva sua anotação..."></textarea>
+
+                        <div class="flex gap-2 mt-3">
+                            <button class="btn-primary text-sm flex-1" onclick="addNote()">
+                                <i class="fas fa-save mr-2"></i>
+                                Salvar
+                            </button>
+                            <button class="btn-secondary text-sm" onclick="generateAINote()">
+                                <i class="fas fa-magic mr-2"></i>
+                                IA
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Checklist -->
+                    <div class="glass p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4 flex items-center">
+                            <i class="fas fa-tasks text-purple-400 mr-3"></i>
+                            Checklist do Dia
+                        </h3>
+
+                        <div class="space-y-3 mb-4" id="checklist-items">
+                            <div class="flex items-center">
+                                <input type="checkbox" class="mr-3 w-5 h-5 text-yellow-400" checked>
+                                <span class="line-through text-gray-500">Acordar cedo</span>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="checkbox" class="mr-3 w-5 h-5 text-yellow-400">
+                                <span>Tomar café da manhã saudável</span>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="checkbox" class="mr-3 w-5 h-5 text-yellow-400">
+                                <span>Responder e-mails importantes</span>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="checkbox" class="mr-3 w-5 h-5 text-yellow-400">
+                                <span>Fazer exercícios físicos</span>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2">
+                            <input type="text"
+                                class="flex-1 p-2 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-yellow-400"
+                                placeholder="Nova tarefa...">
+                            <button class="btn-primary text-sm" onclick="addChecklistItem()">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+
+                        <div class="mt-4 p-3 bg-gray-800 rounded-lg">
+                            <div class="flex justify-between text-sm">
+                                <span>Progresso</span>
+                                <span class="text-yellow-400">25%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2 mt-2">
+                                <div class="progress-bar bg-yellow-400 h-2 rounded-full" style="width: 25%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Estatísticas -->
+    <section id="estatisticas" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold font-poppins mb-4">
+                    Estatísticas e <span class="gradient-text">Relatórios</span>
+                </h2>
+                <p class="text-xl text-gray-400">Visualize seu progresso e melhore sua produtividade</p>
+            </div>
+
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <!-- Gráfico de Produtividade -->
+                    <div class="glass p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4">Produtividade Semanal</h3>
+                        <canvas id="productivityChart" width="400" height="200"></canvas>
+                    </div>
+
+                    <!-- Gráfico de Categorias -->
+                    <div class="glass p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4">Tempo por Categoria</h3>
+                        <canvas id="categoryChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+
+                <!-- Cards de Estatísticas -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="glass p-6 rounded-lg text-center">
+                        <i class="fas fa-check-circle text-3xl text-green-400 mb-3"></i>
+                        <div class="text-2xl font-bold text-green-400">87%</div>
+                        <div class="text-gray-400">Taxa de Conclusão</div>
+                    </div>
+
+                    <div class="glass p-6 rounded-lg text-center">
+                        <i class="fas fa-fire text-3xl text-orange-400 mb-3"></i>
+                        <div class="text-2xl font-bold text-orange-400">12</div>
+                        <div class="text-gray-400">Dias de Streak</div>
+                    </div>
+
+                    <div class="glass p-6 rounded-lg text-center">
+                        <i class="fas fa-clock text-3xl text-blue-400 mb-3"></i>
+                        <div class="text-2xl font-bold text-blue-400">5.2h</div>
+                        <div class="text-gray-400">Tempo Médio/Dia</div>
+                    </div>
+
+                    <div class="glass p-6 rounded-lg text-center">
+                        <i class="fas fa-trophy text-3xl text-yellow-400 mb-3"></i>
+                        <div class="text-2xl font-bold text-yellow-400">42</div>
+                        <div class="text-gray-400">Metas Alcançadas</div>
+                    </div>
+                </div>
+
+                <!-- Relatório IA -->
+                <div class="mt-8 glass p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold mb-4">Relatório Inteligente da Semana</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="glass p-4 rounded">
+                            <h4 class="font-semibold mb-2 text-yellow-400">Destaques</h4>
+                            <ul class="text-sm text-gray-300 space-y-1">
+                                <li>• Você completou 92% das tarefas</li>
+                                <li>• Melhor dia: Quarta-feira</li>
+                                <li>• Pico de produtividade: 10h-12h</li>
+                            </ul>
+                        </div>
+                        <div class="glass p-4 rounded">
+                            <h4 class="font-semibold mb-2 text-purple-400">Melhorias</h4>
+                            <ul class="text-sm text-gray-300 space-y-1">
+                                <li>• Foque em tarefas maiores pela manhã</li>
+                                <li>• Tire 10min de pausa a cada 2h</li>
+                                <li>• Revise metas às segundas</li>
+                            </ul>
+                        </div>
+                        <div class="glass p-4 rounded">
+                            <h4 class="font-semibold mb-2 text-blue-400">Próxima Semana</h4>
+                            <ul class="text-sm text-gray-300 space-y-1">
+                                <li>• 15 tarefas planejadas</li>
+                                <li>• 3 novas metas adicionadas</li>
+                                <li>• Desafio: meditar 5min/dia</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-3 mb-6">
+                    <div class="w-10 h-10 gradient-gold rounded-lg flex items-center justify-center">
+                        <i class="fas fa-brain text-white text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-bold font-poppins gradient-text">Organize com I.A</span>
+                </div>
+
+                <p class="text-gray-400 mb-6 max-w-2xl mx-auto">
+                    Organize com I.A — Domine sua rotina e atinja seus objetivos.
+                    Transforme sua produtividade com inteligência artificial de verdade.
+                </p>
+
+                <div class="flex justify-center space-x-6 mb-6">
+                    <a href="#" class="text-gray-400 hover:text-yellow-400 transition">
+                        <i class="fab fa-whatsapp text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-yellow-400 transition">
+                        <i class="fab fa-instagram text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-yellow-400 transition">
+                        <i class="fab fa-twitter text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-yellow-400 transition">
+                        <i class="fab fa-linkedin text-2xl"></i>
+                    </a>
+                </div>
+
+                <div class="flex justify-center space-x-6 text-sm text-gray-500 mb-6">
+                    <a href="#" class="hover:text-yellow-400 transition">Termos de Uso</a>
+                    <a href="#" class="hover:text-yellow-400 transition">Política de Privacidade</a>
+                    <a href="#" class="hover:text-yellow-400 transition">Suporte</a>
+                    <a href="#" class="hover:text-yellow-400 transition">Contato</a>
+                </div>
+
+                <div class="border-t border-gray-800 pt-6 text-gray-500 text-sm">
+                    <p>© 2024 Organize com I.A. Todos os direitos reservados.</p>
+                    <p class="mt-2">Feito com <i class="fas fa-heart text-red-500"></i> e Inteligência Artificial</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-75 hidden items-center justify-center z-50">
+        <div class="bg-gray-900 p-6 rounded-2xl max-w-md w-full mx-4 relative">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+
+            <div id="modalContent">
+                <!-- Conteúdo do modal será inserido aqui -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navegação
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+
+        // Atualizar navegação ativa
+        window.addEventListener('scroll', () => {
+            const sections = ['dashboard', 'calendario', 'metas', 'anotacoes', 'estatisticas'];
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            let current = '';
+            sections.forEach(sectionId => {
+                const section = document.getElementById(sectionId);
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = sectionId;
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('nav-active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('nav-active');
+                }
+            });
+        });
+
+        // Calendário
+        function generateCalendar() {
+            const calendarGrid = document.getElementById('calendar-grid');
+            const today = new Date();
+            const currentMonth = today.getMonth();
+            const currentYear = today.getFullYear();
+            const currentDate = today.getDate();
+
+            // Limpar calendário
+            calendarGrid.innerHTML = '';
+
+            // Dias da semana do mês
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+            // Adicionar dias vazios
+            for (let i = 0; i < firstDay; i++) {
+                const emptyDay = document.createElement('div');
+                calendarGrid.appendChild(emptyDay);
+            }
+
+            // Adicionar dias do mês
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                dayElement.textContent = day;
+
+                if (day === currentDate) {
+                    dayElement.classList.add('selected');
+                }
+
+                // Adicionar alguns dias com tarefas (exemplo)
+                if ([5, 12, 18, 25].includes(day)) {
+                    dayElement.classList.add('has-task');
+                }
+
+                dayElement.onclick = () => selectDate(day);
+                calendarGrid.appendChild(dayElement);
+            }
+        }
+
+        function selectDate(day) {
+            // Remover seleção anterior
+            document.querySelectorAll('.calendar-day').forEach(day => {
+                day.classList.remove('selected');
+            });
+
+            // Selecionar novo dia
+            event.target.classList.add('selected');
+
+            // Atualizar tarefas do dia
+            updateDailyTasks(day);
+        }
+
+        function updateDailyTasks(day) {
+            const dailyTasks = document.getElementById('daily-tasks');
+            // Simular carregamento de tarefas do dia
+            dailyTasks.innerHTML = `
+                <div class="flex items-center p-3 bg-gray-800 rounded-lg">
+                    <input type="checkbox" class="mr-3 w-5 h-5 text-yellow-400">
+                    <div class="flex-1">
+                        <div class="font-semibold">Tarefa do dia ${day}</div>
+                        <div class="text-sm text-gray-400">Horário: 14:00</div>
+                    </div>
+                    <span class="px-2 py-1 bg-purple-600 text-xs rounded">Pessoal</span>
+                </div>
+            `;
+        }
+
+        // Modals
+        function openModal(type) {
+            const modal = document.getElementById('modal');
+            const modalContent = document.getElementById('modalContent');
+
+            let content = '';
+
+            switch (type) {
+                case 'addTask':
+                    content = `
+                        <h3 class="text-2xl font-bold mb-4">Adicionar Nova Tarefa</h3>
+                        <div class="space-y-4">
+                            <input type="text" placeholder="Título da tarefa" class="w-full p-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-yellow-400">
+                            <textarea placeholder="Descrição" class="w-full p-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-yellow-400" rows="3"></textarea>
+                            <input type="datetime-local" class="w-full p-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-yellow-400">
+                            <select class="w-full p-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-yellow-400">
+                                <option>Categoria</option>
+                                <option>Trabalho</option>
+                                <option>Pessoal</option>
+                                <option>Saúde</option>
+                                <option>Estudos</option>
+                            </select>
+                            <div class="flex gap-3">
+                                <button class="btn-primary flex-1">Adicionar</button>
+                                <button class="btn-secondary flex-1" onclick="closeModal()">Cancelar</button>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 'addGoal':
+                    content = `
+                        <h3 class="text-2xl font-bold mb-4">Criar Nova Meta</h3>
+                        <div class="space-y-4">
+                            <input type="text" placeholder="Nome da meta" class="w-full p-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-yellow-400">
+                            <textarea placeholder="Descrição" class="w-full p-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-yellow-400" rows="3"></textarea>
+                            <select class="w-full p-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-yellow-400">
+                                <option>Categoria</option>
+                                <option>Pessoal</option>
+                                <option>Profissional</option>
+                                <option>Saúde</option>
+                                <option>Estudos</option>
+                            </select>
+                            <input type="date" placeholder="Prazo final" class="w-full p-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-yellow-400">
+                            <div class="flex gap-3">
+                                <button class="btn-primary flex-1">Criar Meta</button>
+                                <button class="btn-secondary flex-1" onclick="closeModal()">Cancelar</button>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 'addNote':
+                    content = `
+                        <h3 class="text-2xl font-bold mb-4">Nova Anotação</h3>
+                        <div class="space-y-4">
+                            <textarea placeholder="Sua anotação..." class="w-full p-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-yellow-400" rows="5"></textarea>
+                            <div class="flex gap-3">
+                                <button class="btn-primary flex-1">Salvar</button>
+                                <button class="btn-secondary flex-1" onclick="closeModal()">Cancelar</button>
+                            </div>
+                        </div>
+                    `;
+                    break;
+            }
+
+            modalContent.innerHTML = content;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Funções de adicionar
+        function addNote() {
+            const noteText = document.querySelector('textarea[placeholder="Escreva sua anotação..."]').value;
+            if (noteText.trim()) {
+                const notesList = document.getElementById('notes-list');
+                const newNote = document.createElement('div');
+                newNote.className = 'glass p-3 rounded';
+                newNote.innerHTML = `
+                    <div class="text-sm mb-2">${noteText}</div>
+                    <div class="text-xs text-gray-400">Agora mesmo</div>
+                `;
+                notesList.appendChild(newNote);
+                document.querySelector('textarea[placeholder="Escreva sua anotação..."]').value = '';
+            }
+        }
+
+        function addChecklistItem() {
+            const input = document.querySelector('input[placeholder="Nova tarefa..."]');
+            const itemText = input.value;
+            if (itemText.trim()) {
+                const checklistItems = document.getElementById('checklist-items');
+                const newItem = document.createElement('div');
+                newItem.className = 'flex items-center';
+                newItem.innerHTML = `
+                    <input type="checkbox" class="mr-3 w-5 h-5 text-yellow-400">
+                    <span>${itemText}</span>
+                `;
+                checklistItems.appendChild(newItem);
+                input.value = '';
+                updateChecklistProgress();
+            }
+        }
+
+        function updateChecklistProgress() {
+            const items = document.querySelectorAll('#checklist-items input[type="checkbox"]');
+            const checkedItems = document.querySelectorAll('#checklist-items input[type="checkbox"]:checked');
+            const progress = (checkedItems.length / items.length) * 100;
+
+            const progressBar = document.querySelector('#checklist-items').parentElement.querySelector('.progress-bar');
+            progressBar.style.width = progress + '%';
+        }
+
+        // IA Functions
+        function generateAIReport() {
+            alert('Gerando relatório inteligente com IA...');
+            // Implementar integração com IA real
+        }
+
+        function generateAINote() {
+            const ideas = [
+                "Lembre-se de revisar suas metas semanalmente",
+                "Tome 2 litros de água por dia",
+                "Pratique gratidão antes de dormir",
+                "Faça pausas de 10 minutos a cada hora",
+                "Organize sua mesa ao final do dia"
+            ];
+            const randomIdea = ideas[Math.floor(Math.random() * ideas.length)];
+            document.querySelector('textarea[placeholder="Escreva sua anotação..."]').value = randomIdea;
+        }
+
+        // Gráficos
+        function initCharts() {
+            // Gráfico de Produtividade
+            const productivityCtx = document.getElementById('productivityChart').getContext('2d');
+            new Chart(productivityCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'],
+                    datasets: [{
+                        label: 'Produtividade (%)',
+                        data: [85, 92, 78, 88, 95, 70, 65],
+                        borderColor: '#FFD700',
+                        backgroundColor: 'rgba(255, 215, 0, 0.1)',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#FFFFFF'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            ticks: {
+                                color: '#B3B3B3'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: '#B3B3B3'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Gráfico de Categorias
+            const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+            new Chart(categoryCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Trabalho', 'Pessoal', 'Saúde', 'Estudos'],
+                    datasets: [{
+                        data: [35, 25, 20, 20],
+                        backgroundColor: [
+                            '#FFD700',
+                            '#7B2CBF',
+                            '#00BFFF',
+                            '#32CD32'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#FFFFFF'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            generateCalendar();
+            initCharts();
+
+            // Adicionar event listeners
+            document.querySelectorAll('#checklist-items input[type="checkbox"]').forEach(checkbox => {
+                checkbox.addEventListener('change', updateChecklistProgress);
+            });
+        });
+
+        // Fechar modal ao clicar fora
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target.id === 'modal') {
+                closeModal();
+            }
+        });
+    </script>
+    <!-- ===== SISTEMAS AVANÇADOS ===== -->
+    <script>
+        // ===== SISTEMA DE NOTIFICAÇÕES =====
+        class NotificationSystem {
+            constructor() {
+                this.notifications = [];
+                this.init();
+            }
+            init() {
+                if ('Notification' in window && Notification.permission === 'default') {
+                    Notification.requestPermission();
+                }
+            }
+            show(title, body, icon = 'fas fa-bell') {
+                const notification = { id: Date.now(), title, body, icon, timestamp: new Date(), read: false };
+                this.notifications.push(notification);
+                this.renderNotification(notification);
+                if ('Notification' in window && Notification.permission === 'granted') {
+                    new Notification(title, { body, icon: '/favicon.ico', badge: '/favicon.ico' });
+                }
+            }
+            renderNotification(notification) {
+                const bar = document.createElement('div');
+                bar.className = 'fixed top-20 right-4 glass p-4 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300';
+                bar.innerHTML = `
+        <div class="flex items-center">
+          <i class="${notification.icon} text-yellow-400 mr-3"></i>
+          <div>
+            <div class="font-semibold">${notification.title}</div>
+            <div class="text-sm text-gray-400">${notification.body}</div>
+          </div>
+          <button onclick="this.parentElement.parentElement.remove()" class="ml-4 text-gray-400 hover:text-white"><i class="fas fa-times"></i></button>
+        </div>
+      `;
+                document.body.appendChild(bar);
+                setTimeout(() => bar.classList.remove('translate-x-full'), 100);
+                setTimeout(() => { bar.classList.add('translate-x-full'); setTimeout(() => bar.remove(), 300); }, 5000);
+            }
+        }
+
+        // ===== SISTEMA DE BACKUP =====
+        class BackupSystem {
+            saveData(type, data) {
+                const backup = { type, data, timestamp: new Date().toISOString(), version: '1.0' };
+                localStorage.setItem(`organize_ai_${type}`, JSON.stringify(backup));
+            }
+            exportData() {
+                const data = {};
+                ['tasks', 'goals', 'notes', 'checklist'].forEach(type => {
+                    const item = localStorage.getItem(`organize_ai_${type}`);
+                    if (item) data[type] = JSON.parse(item);
+                });
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `organize_ai_backup_${new Date().toISOString().split('T')[0]}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                notificationSystem.show('Backup Exportado', 'Seus dados foram salvos em um arquivo.', 'fas fa-check-circle');
+            }
+            importData(file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    try {
+                        const data = JSON.parse(e.target.result);
+                        Object.keys(data).forEach(type => localStorage.setItem(`organize_ai_${type}`, JSON.stringify(data[type])));
+                        notificationSystem.show('Backup Restaurado', 'Dados importados com sucesso!', 'fas fa-check-circle');
+                        location.reload();
+                    } catch {
+                        notificationSystem.show('Erro', 'Arquivo inválido.', 'fas fa-exclamation-circle');
+                    }
+                };
+                reader.readAsText(file);
+            }
+        }
+
+        // ===== SISTEMA DE TEMAS =====
+        class ThemeSystem {
+            constructor() {
+                this.currentTheme = localStorage.getItem('organize_ai_theme') || 'dark';
+                this.init();
+            }
+            init() {
+                this.applyTheme(this.currentTheme);
+                this.createToggle();
+            }
+            applyTheme(theme) {
+                const root = document.documentElement;
+                if (theme === 'light') {
+                    root.style.setProperty('--dark-bg', '#FFFFFF');
+                    root.style.setProperty('--dark-card', '#F5F5F5');
+                    root.style.setProperty('--text-white', '#000000');
+                    root.style.setProperty('--text-gray', '#666666');
+                } else {
+                    root.style.setProperty('--dark-bg', '#0A0A0A');
+                    root.style.setProperty('--dark-card', '#1A1A1A');
+                    root.style.setProperty('--text-white', '#FFFFFF');
+                    root.style.setProperty('--text-gray', '#B3B3B3');
+                }
+                localStorage.setItem('organize_ai_theme', theme);
+                this.currentTheme = theme;
+            }
+            createToggle() {
+                const btn = document.createElement('button');
+                btn.className = 'fixed bottom-6 right-6 glass p-3 rounded-full shadow-lg z-50';
+                btn.innerHTML = `<i class="fas ${this.currentTheme === 'dark' ? 'fa-sun' : 'fa-moon'} text-yellow-400"></i>`;
+                btn.onclick = () => this.toggle();
+                document.body.appendChild(btn);
+            }
+            toggle() {
+                const newTheme = this.currentTheme === 'dark' ? 'light' : 'dark';
+                this.applyTheme(newTheme);
+                document.querySelector('button.fixed.bottom-6.right-6 i').className = `fas ${newTheme === 'dark' ? 'fa-sun' : 'fa-moon'} text-yellow-400`;
+            }
+        }
+
+        // ===== ASSISTENTE DE VOZ =====
+        class VoiceAssistant {
+            constructor() {
+                this.recognition = null;
+                this.synthesis = window.speechSynthesis;
+                this.init();
+            }
+            init() {
+                if ('webkitSpeechRecognition' in window) {
+                    this.recognition = new webkitSpeechRecognition();
+                    this.recognition.lang = 'pt-BR';
+                    this.recognition.continuous = false;
+                    this.recognition.interimResults = false;
+                    this.recognition.onresult = (e) => {
+                        const command = e.results[0][0].transcript.toLowerCase();
+                        this.process(command);
+                    };
+                    this.recognition.onerror = () => notificationSystem.show('Erro', 'Não entendi.', 'fas fa-exclamation-circle');
+                }
+            }
+            process(command) {
+                if (command.includes('tarefa')) { openModal('addTask'); this.speak('Abrindo tarefa.'); }
+                else if (command.includes('meta')) { openModal('addGoal'); this.speak('Abrindo meta.'); }
+                else if (command.includes('relatório')) { generateAIReport(); this.speak('Gerando relatório.'); }
+                else if (command.includes('calendário')) { scrollToSection('calendario'); this.speak('Abrindo calendário.'); }
+                else this.speak('Comando não reconhecido.');
+            }
+            start() {
+                if (this.recognition) {
+                    this.recognition.start();
+                    notificationSystem.show('Voz', 'Estou ouvindo...', 'fas fa-microphone');
+                } else notificationSystem.show('Erro', 'Navegador não suporta voz.', 'fas fa-exclamation-circle');
+            }
+            speak(text) {
+                if (this.synthesis) {
+                    const utter = new SpeechSynthesisUtterance(text);
+                    utter.lang = 'pt-BR';
+                    this.synthesis.speak(utter);
+                }
+            }
+        }
+
+        // ===== CONQUISTAS =====
+        class AchievementSystem {
+            constructor() {
+                this.achievements = JSON.parse(localStorage.getItem('organize_ai_achievements')) || [];
+            }
+            unlock(id) {
+                if (!this.achievements.includes(id)) {
+                    this.achievements.push(id);
+                    localStorage.setItem('organize_ai_achievements', JSON.stringify(this.achievements));
+                    notificationSystem.show('🏆 Conquista!', `Você desbloqueou: ${id}`, 'fas fa-trophy');
+                }
+            }
+        }
+
+        // ===== INICIALIZAR =====
+        const notificationSystem = new NotificationSystem();
+        const backupSystem = new BackupSystem();
+        const themeSystem = new ThemeSystem();
+        const voiceAssistant = new VoiceAssistant();
+        const achievementSystem = new AchievementSystem();
+
+        // Atalhos
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'V') {
+                e.preventDefault();
+                voiceAssistant.start();
+            }
+            if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+                e.preventDefault();
+                backupSystem.exportData();
+            }
+        });
+
+        // Auto-save
+        setInterval(() => {
+            const data = {};
+            ['tasks', 'goals', 'notes', 'checklist'].forEach(type => {
+                const item = localStorage.getItem(`organize_ai_${type}`);
+                if (item) data[type] = JSON.parse(item);
+            });
+            backupSystem.saveData('auto_backup', data);
+        }, 30000);
+
+        // Notificação de boas-vindas
+        setTimeout(() => {
+            notificationSystem.show('Bem-vindo!', 'Organize com I.A agora com notificações, backup, temas e voz.', 'fas fa-brain');
+        }, 2000);
+    </script>
+</body>
+
+</html>
